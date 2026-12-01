@@ -20,13 +20,15 @@ description = "Known Cypress performance test email"
 targetRules = ["plaintext-email-address"]
 regexTarget = "secret"
 regexes = [
-    '''^documents\.performance\.test@gmail\.com$''',
+  '''^documents\.performance\.test@gmail\.com$''',
+  '''^contentteam@defra\.gov\.uk$''',
+  '''^DefraGroupDataProtectionOfficer@defra\.gov\.uk$''',
   '''^test\.user@defra\.gov\.uk$''',
   '''^test@gmail\.com$''',
   '''^fake\.user@atos\.net$''',
   '''^test\.farm@testfarm\.com$''',
-  '''^fakeaccount@gmail\.com$'''
-
+  '''^fakeaccount@gmail\.com$''',
+  '''^john\.doe@defra\.gov.uk$'''
 ]
 
 
