@@ -777,18 +777,18 @@ Feature: 43 Payment Alerts
 
   #For this to be repeatable in Dev, dummy email address will need to be deleted prior to being
   #added again.
-    And I enter "john.doe@defra.gov.uk" into the "email address" field
+    And I enter "test.user@defra.gov.uk" into the "email address" field
     And I click on the "Search" button
     And I click on the "Remove email" button
-    And I see a success message for "john.doe@defra.gov.uk and their alerts have been removed"
+    And I see a success message for "test.user@defra.gov.uk and their alerts have been removed"
     And I click on the "Add new recipient" link
-    And I enter "john.doe@defra.gov.uk" into the "email address" field
+    And I enter "test.user@defra.gov.uk" into the "email address" field
 
     And I expand the accordion section "BPS"
     And I click on the "select all alerts for BPS" link
     And I click on the "Continue" button
     And I click on the "Confirm changes" button
-    And I see a success message for "john.doe@defra.gov.uk will now receive the selected email alerts."
+    And I see a success message for "test.user@defra.gov.uk will now receive the selected email alerts."
     Then the following alerts should be selected
       | Batch Rejected                    |
       | Batch Quarantined                 |
