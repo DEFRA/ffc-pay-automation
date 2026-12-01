@@ -117,6 +117,17 @@ jobs:
         condition: succeededOrFailed()
         displayName: Merge and build HTML report
 
+      - script: |
+          echo "Testing PDS DEV connectivity..."
+
+          curl -sS -L \
+            --connect-timeout 10 \
+            --max-time 30 \
+            -o /dev/null \
+            -w "HTTP Status: %{http_code}\n" \
+            https://fcp-pds-web-dev.azure.defra.cloud/
+        displayName: Test PDS DEV Access
+
       - task: PublishPipelineArtifact@1
         condition: succeededOrFailed()
         inputs:
