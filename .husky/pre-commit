@@ -1,0 +1,67 @@
+#!/bin/sh
+
+set -e
+
+GITLEAKS_VERSION="8.30.0"
+INSTALL_DIR="$HOME/.local/bin"
+
+# Detect operating system
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    GITLEAKS_BIN="$INSTALL_DIR/gitleaks.exe"
+    GITLEAKS_ARCHIVE="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
+    ;;
+  Linux*)
+    GITLEAKS_BIN="$INSTALL_DIR/gitleaks"
+    GITLEAKS_ARCHIVE="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+    ;;
+  *)
+    echo "Unsupported operating system: $(uname -s)"
+    exit 1
+    ;;
+esac
+
+mkdir -p "$INSTALL_DIR"
+
+# Check installed version
+INSTALLED_VERSION=""
+
+if [ -x "$GITLEAKS_BIN" ]; then
+  INSTALLED_VERSION=$("$GITLEAKS_BIN" version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)
+fi
+
+# Install Gitleaks if required
+if [ "$INSTALLED_VERSION" != "$GITLEAKS_VERSION" ]; then
+  echo "Installing Gitleaks v${GITLEAKS_VERSION}..."
+
+  DOWNLOAD_URL="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${GITLEAKS_ARCHIVE}"
+
+  if [ -f /usr/bin/unzip ] && [ "${GITLEAKS_BIN##*.}" = "exe" ]; then
+    curl -fsSL "$DOWNLOAD_URL" -o "$INSTALL_DIR/gitleaks.zip"
+    unzip -o "$INSTALL_DIR/gitleaks.zip" gitleaks.exe -d "$INSTALL_DIR"
+    rm "$INSTALL_DIR/gitleaks.zip"
+  elif [ "${GITLEAKS_BIN##*.}" = "exe" ]; then
+    echo "Windows installation requires unzip."
+    exit 1
+  else
+    curl -fsSL "$DOWNLOAD_URL" | tar -xz -C "$INSTALL_DIR" gitleaks
+  fi
+fi
+
+# Download shared DEFRA rules
+echo "Fetching shared Gitleaks configuration..."
+
+mkdir -p .gitleaks-shared
+
+curl -fsSL \
+  https://raw.githubusercontent.com/DEFRA/ffc-shared-actions/main/.gitleaks.toml \
+  -o .gitleaks-shared/.gitleaks.toml
+
+# Scan staged changes
+echo "Running Gitleaks..."
+
+"$GITLEAKS_BIN" protect \
+  --staged \
+  --config .gitleaks.toml \
+  --verbose \
+  --exit-code=2

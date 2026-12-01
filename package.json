@@ -22,7 +22,8 @@
     "route-coverage": "node -r dotenv/config cypress/utils/generate-route-coverage.js",
     "cypress:local:debug": "cypress open --e2e --browser chrome --env env=local,TAGS=@local,debugReport=true",
     "cypress:dev:debug": "cypress open --e2e --browser chrome --env env=dev,TAGS=@dev,debugReport=true",
-    "generateJournal": "node cypress/utils/generate-journal.js"
+    "generateJournal": "node cypress/utils/generate-journal.js",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^15.1.5",
@@ -40,13 +41,16 @@
     "eslint-plugin-cucumber": "^2.0.0",
     "eslint-plugin-cypress": "^6.3.0",
     "eslint-plugin-jsonc": "^3.1.2",
+    "husky": "9.1.7",
     "jsonc-eslint-parser": "^3.1.0",
     "mochawesome": "^7.1.3",
     "mochawesome-merge": "^4.2.2",
     "mochawesome-report-generator": "^6.2.0"
   },
   "cypress-cucumber-preprocessor": {
-    "stepDefinitions": ["cypress/e2e/steps/**/*.js"]
+    "stepDefinitions": [
+      "cypress/e2e/steps/**/*.js"
+    ]
   },
   "dependencies": {
     "@azure/service-bus": "^7.9.0",
