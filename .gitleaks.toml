@@ -1,0 +1,34 @@
+# ============================================================
+# Shared DEFRA Gitleaks configuration
+# ============================================================
+
+[extend]
+path = ".gitleaks-shared/.gitleaks.toml"
+
+
+# ============================================================
+# Known test data exclusions
+# ============================================================
+# Only exclude confirmed safe test values.
+# Always document why an exclusion is required.
+# Prefer specific values over excluding entire files.
+
+
+# Performance testing email used in Cypress SQL fixtures.
+[[allowlists]]
+description = "Known Cypress performance test email"
+targetRules = ["plaintext-email-address"]
+regexTarget = "secret"
+regexes = [
+  '''^documents\.performance\.test@gmail\.com$''',
+  '''^contentteam@defra\.gov\.uk$''',
+  '''^DefraGroupDataProtectionOfficer@defra\.gov\.uk$''',
+  '''^test\.user@defra\.gov\.uk$''',
+  '''^test@gmail\.com$''',
+  '''^fake\.user@atos\.net$''',
+  '''^test\.farm@testfarm\.com$''',
+  '''^fakeaccount@gmail\.com$''',
+  '''^john\.doe@defra\.gov.uk$''',
+  '''^farm@farms\.com$''',
+  '''^svend\.kristensen@atos\.net$'''
+]

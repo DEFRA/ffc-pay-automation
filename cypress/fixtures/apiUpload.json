@@ -1,7 +1,7 @@
 {
   "content": {
     "body": "A payment schedule for 12345678 has been generated: TestFile.bat.\r\n\r\n\r\nNote: This is a temporary workaround until the CRM integration is finalised.",
-    "from_email": "defra.payments@notifications.service.gov.uk",
+    "from_email": "fakeaccount@gmail.com",
     "one_click_unsubscribe_url": null,
     "subject": "12345678 Payment Schedule"
   },

@@ -19,7 +19,7 @@ VALUES (
   'City',
   'County',
   'AA1 1BB',
-  'svend.kristensen@atos.net',
+  'test@gmail.com',
   '1234567890',
   'Test Farm',
   to_date('28-JUN-24 03:54:41', 'DD-MON-YY HH:MI:SS')
