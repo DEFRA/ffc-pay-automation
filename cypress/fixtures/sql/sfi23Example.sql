@@ -20,7 +20,7 @@ VALUES (
   'Leeds',
   'Test Yorkshire',
   '012 GH',
-  'svend.kristensen@atos.ai',
+  'test@gmail.com',
   1101717386,
   '1 The Testers',
   to_date('14-FEB-24 01:34:17', 'DD-MON-YY HH:MI:SS')

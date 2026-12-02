@@ -28,19 +28,6 @@ regexes = [
   '''^fake\.user@atos\.net$''',
   '''^test\.farm@testfarm\.com$''',
   '''^fakeaccount@gmail\.com$''',
-  '''^john\.doe@defra\.gov.uk$'''
+  '''^john\.doe@defra\.gov.uk$''',
+  '''^farm@farms\.com$'''
 ]
-
-
-# ============================================================
-# EXAMPLE: Adding another known test email
-# ============================================================
-# Uncomment and replace the example address as required.
-#
-# [[allowlists]]
-# description = "Known test email used in Cypress fixtures"
-# targetRules = ["plaintext-email-address"]
-# regexTarget = "secret"
-# regexes = [
-#   '''^automation\.test@example\.com$'''
-# ]
