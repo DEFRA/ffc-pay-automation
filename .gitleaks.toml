@@ -29,5 +29,6 @@ regexes = [
   '''^test\.farm@testfarm\.com$''',
   '''^fakeaccount@gmail\.com$''',
   '''^john\.doe@defra\.gov.uk$''',
-  '''^farm@farms\.com$'''
+  '''^farm@farms\.com$''',
+  '''^svend\.kristensen@atos\.net$'''
 ]
