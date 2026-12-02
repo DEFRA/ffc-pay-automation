@@ -13,3 +13,4 @@ kubectl.exe
 cypress/e2e/features/XX_DevelopmentTesting.feature
 errors/
 .gitleaks-shared/
+.gitleaksignore
