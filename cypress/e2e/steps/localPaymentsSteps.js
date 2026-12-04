@@ -33,6 +33,11 @@ Given('I restart the statement data service', () => {
 
   if (env.includes('local')) {
     cy.restartStatementData()
+  } else if (env.includes('dev')) {
+    cy.task('restartDeployment', {
+      namespace: Cypress.env('KUBERNETES_DOC_NAMESPACE'),
+      deployment: 'ffc-doc-statement-data'
+    }, { timeout: 240000 }).then((result) => cy.log(String(result)))
   }
   cy.wait(90000)
 })

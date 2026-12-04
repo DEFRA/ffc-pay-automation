@@ -11,9 +11,9 @@ Feature: 14 Doc E2E Journey
     Given I restart the local environment
 
     When I insert 2025 test data into Statement Data service
-    And I restart the statement data service
+    
 #Statement-Data Docker container may need to be restarted to ensure processing begins
-
+    And I restart the statement data service
 #The following steps confirm that the data has been passed along to the correct services and that the data
 #has been processed correctly
 
