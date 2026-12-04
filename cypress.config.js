@@ -36,6 +36,12 @@ module.exports = defineConfig({
           .replace(/\/\d+/g, '/:id')
       }
 
+      // Set the appropriate connection string BEFORE requiring modules that use it
+      const env = config.env.env || 'local'
+      const envForConnectionString = env === 'test' ? 'dev' : env
+      const connectionStringKey = `connectionString${envForConnectionString.charAt(0).toUpperCase() + envForConnectionString.slice(1)}`
+      process.env.connectionString = process.env[connectionStringKey] || process.env.connectionString
+
       const { emptyFolder } = require('./cypress/utils/empty-folder')
       const { sendMessage } = require('./cypress/utils/sendMessage')
       const sendMessagesBatch = require('./cypress/utils/sendMessagesBatch')
@@ -511,6 +517,30 @@ Only use information supplied in this report.
 
                 if (err) {
                   return reject(stderr || err)
+                }
+                resolve(stdout)
+              })
+            })
+          },
+          restartDeployment ({ namespace, deployment }) {
+            return new Promise((resolve) => {
+              if (!namespace || !deployment) {
+                return resolve(`Restart skipped (namespace: ${namespace}, deployment: ${deployment})`)
+              }
+
+              const kubeconfig = process.env.KUBECONFIG ||
+                `${process.env.HOME || '/root'}/.kube/config`
+              const base = `kubectl --kubeconfig="${kubeconfig}" -n ${namespace}`
+              const cmd = `${base} rollout restart deployment/${deployment} && ` +
+                `${base} rollout status deployment/${deployment} --timeout=180s`
+
+              console.log('RUNNING:', cmd)
+
+              // Non-fatal: the pipeline identity may lack permission to restart
+              exec(cmd, (err, stdout, stderr) => {
+                if (err) {
+                  console.warn(`Restart of ${deployment} failed:`, stderr || err.message)
+                  return resolve(`Restart of ${deployment} failed: ${stderr || err.message}`)
                 }
                 resolve(stdout)
               })
