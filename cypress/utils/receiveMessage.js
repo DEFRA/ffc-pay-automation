@@ -1,8 +1,15 @@
 const { ServiceBusClient } = require('@azure/service-bus')
 require('dotenv').config()
 
-// Create a Service Bus client
-const serviceBusClient = new ServiceBusClient(process.env.connectionString)
+// Create a Service Bus client lazily (only when needed)
+let serviceBusClient
+
+function getServiceBusClient () {
+  if (!serviceBusClient && process.env.connectionString) {
+    serviceBusClient = new ServiceBusClient(process.env.connectionString)
+  }
+  return serviceBusClient
+}
 
 // Variable to hold the receiver instance
 let receiver
@@ -23,8 +30,12 @@ function handleError (err) {
 
 // Function to start receiving messages
 function startReceivingMessages (topicName) {
+  const client = getServiceBusClient()
+  if (!client) {
+    throw new Error('Connection string is not configured. Please set connectionStringLocal or connectionStringDev in your .env file.')
+  }
   if (!receiver) {
-    receiver = serviceBusClient.createReceiver(topicName, 'ffc-pay-automation', { receiveMode: 'receiveAndDelete' })
+    receiver = client.createReceiver(topicName, 'ffc-pay-automation', { receiveMode: 'receiveAndDelete' })
     receiver.subscribe({ processMessage: handleMessage, processError: handleError })
     console.log(`Listening for messages on subscription: ffc-pay-automation for topic: ${topicName}`)
   } else {
